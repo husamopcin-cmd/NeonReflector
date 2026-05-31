@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Reflector // Lazer Yansıtma Bulmacası</title>
+    <meta name="description" content="Neon Reflector, Web Audio API ses sentezleyici ve anlık lazer raycasting motoruna sahip fütüristik bir neon ayna bulmaca oyunudur.">
+    <!-- Google Fonts - Orbitron & Share Tech Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- 1. LEVEL SELECT SCREEN -->
+    <div class="screen-container active" id="levelSelectScreen">
+        <header class="select-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-circle-nodes logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Neon<span>Reflector</span></h1>
+                    <p class="subtitle">Lazer Optik Protokolü</p>
+                </div>
+            </div>
+            <button class="audio-toggle-btn" id="audioToggleBtn" title="Sesi Aç/Kapat">
+                <i class="fa-solid fa-volume-high"></i> Ses: Açık
+            </button>
+        </header>
+
+        <main class="levels-layout">
+            <h2>BULMACA SEÇİMİ</h2>
+            <div class="levels-grid" id="levelsGrid">
+                <!-- 15 levels will load here dynamically -->
+            </div>
+        </main>
+
+        <footer class="select-footer">
+            <p><i class="fa-solid fa-circle-question"></i> Aynaları yerleştirmek için ızgaradaki boşluklara tıkla. Yönlerini değiştirmek için yerleştirilen aynaya tekrar tıkla.</p>
+        </footer>
+    </div>
+
+    <!-- 2. IN-GAME SCREEN -->
+    <div class="screen-container" id="gameScreen" style="display: none;">
+        <!-- Top HUD Panel -->
+        <header class="game-hud">
+            <div class="hud-left">
+                <button class="back-btn" id="backToSelectBtn">
+                    <i class="fa-solid fa-chevron-left"></i> Geri Dön
+                </button>
+                <div class="hud-level-info">
+                    <span class="hud-lbl">Aktif Seviye</span>
+                    <h3 id="currentLevelName">Seviye 1</h3>
+                </div>
+            </div>
+
+            <div class="hud-stats">
+                <div class="hud-stat-box glow-cyan" id="mirrorCounterBox">
+                    <span class="stat-lbl">Kalan Ayna</span>
+                    <h2 id="mirrorsRemainingDisplay">0 / 0</h2>
+                </div>
+                <div class="hud-stat-box glow-magenta">
+                    <span class="stat-lbl">Hamle Sayısı</span>
+                    <h2 id="movesCounterDisplay">0</h2>
+                </div>
+                <div class="hud-stat-box glow-yellow">
+                    <span class="stat-lbl">En İyi Skor</span>
+                    <h2 id="pbStarsDisplay">Yok</h2>
+                </div>
+            </div>
+        </header>
+
+        <!-- Canvas Game Loop Section -->
+        <main class="canvas-section">
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+            </div>
+        </main>
+
+        <!-- Gameplay Control footer panel -->
+        <footer class="game-footer">
+            <div class="control-legend">
+                <span><kbd>Tıkla</kbd> Ayna Yerleştir / Çevir ( <i class="fa-solid fa-slash"></i> / <i class="fa-solid fa-backslash"></i> )</span>
+                <span><kbd>C</kbd> Tüm Aynaları Temizle</span>
+            </div>
+            <div class="mechanics-tip">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span id="levelTipText">Aynalarla lazeri büküp neon hedefe ulaştırın!</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="assets/js/game.js"></script>
+</body>
+</html>
